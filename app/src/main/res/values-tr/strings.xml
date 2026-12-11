@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sudoku</string>
+    <string name="play">OYNA</string>
+    <string name="continue_game">DEVAM ET</string>
+    <string name="continue_subtitle">%1$s • Bulmaca %2$d</string>
+    <string name="theme_select">Tema Seçimi</string>
+    <string name="title_sudoku">SUDOKU</string>
+    <string name="exit_dialog_title">Çıkmak İstiyor musun?</string>
+    <string name="exit_dialog_message">Oyundan çıkmak istediğinize emin misiniz?</string>
+    <string name="yes">EVET</string>
+    <string name="no">HAYIR</string>
+    <string name="difficulty_selection">Zorluk Seçimi</string>
+    <string name="levels_title">Seviyeler</string>
+    <string name="puzzle_title">Bulmaca %1$d</string>
+    <string name="finished">Tamamlandı</string>
+    <string name="unfinished">Devam Ediyor</string>
+    <string name="not_started">Başlanmadı</string>
+    <string name="locked_level_hint">Önceki bulmacayı tamamla</string>
+    <string name="locked_level_toast">Bu bölümü açmak için önce Bulmaca %1$d tamamlanmalı!</string>
+    <string name="replay_dialog_title">Bulmaca %1$d Tamamlandı</string>
+    <string name="replay_dialog_message">Bu bulmacayı daha önce %1$d/3 yıldızla tamamladınız. Tekrar oynamak ister misiniz?</string>
+    <string name="replay_confirm">Yeniden Oyna</string>
+    <string name="view_board">Tahtayı Gör</string>
+    <string name="difficulty_count_format">%1$d/%2$d Sudoku</string>
+    <string name="difficulty_stars_format">★ %1$d/%2$d</string>
+    <string name="note_mode_enabled">Not Modu Açık</string>
+    <string name="note_mode_disabled">Not Modu Kapalı</string>
+    <string name="no_undo">Geri alınacak hamle yok</string>
+    <string name="congrats_title">Tebrikler!</string>
+    <string name="congrats_message">%1$s\n\nSüre: %2$s  •  Hata: %3$d/3\n%4$s</string>
+    <string name="next_level_unlocked">Sonraki bulmaca açıldı!</string>
+    <string name="game_over_title">Oyun Bitti</string>
+    <string name="game_over_message">3 hata hakkınızı doldurdunuz. Tekrar denemek ister misiniz?</string>
+    <string name="retry">Tekrar Dene</string>
+    <string name="homepage">Ana Menü</string>
+    <string name="next_puzzle">Sonraki Bulmaca</string>
+    <string name="all_puzzles_finished">Tamam</string>
+    <string name="all_puzzles_finished_note">Bu zorluktaki tüm bulmacaları tamamladınız!</string>
+    <string name="btn_clear">Sil</string>
+    <string name="btn_note">Not</string>
+    <string name="btn_undo">Geri Al</string>
+    <string name="btn_hint">İpucu</string>
+    <string name="no_hint_left">İpucu hakkınız bitti veya tüm hücreler dolu!</string>
+    <string name="mistakes_format">Hatalar: %1$d/3</string>
+    <string name="timer_default">00:00</string>
+    <string name="rank_format">Rütbe: %1$s</string>
+    <string name="progress_summary_format">%1$d/%2$d Bulmaca  •  ★ %3$d</string>
+    <string name="rank_next_format">Sonraki rütbe (%1$s) için %2$d yıldız daha</string>
+    <string name="rank_max_reached">En yüksek rütbeye ulaştınız!</string>
+    <string name="back">Geri</string>
+    <string name="btn_theme">TEMA SEÇİMİ 🎨</string>
+    <string name="btn_language">DİL / LANGUAGE 🌐</string>
+
+    <!-- Themes & Store -->
+    <string name="theme_classic_blue">Klasik Mavi</string>
+    <string name="theme_dark">Karanlık Mod</string>
+    <string name="theme_warm_paper">Sıcak Kağıt</string>
+    <string name="theme_emerald">Zümrüt Yeşili</string>
+    <string name="theme_midnight">Gece Moru</string>
+    <string name="theme_deep_ocean">Derin Okyanus</string>
+    <string name="theme_sunset">Gün Batımı</string>
+    <string name="theme_rose">Gül Kurusu</string>
+    <string name="theme_nordic">Nordik Buz</string>
+    <string name="theme_dialog_title">Tema Seçimi (Bakiyeniz: 🪙 %1$d)</string>
+    <string name="theme_buy_title">Tema Satın Al</string>
+    <string name="theme_buy_message">%1$s temasını %2$d Jeton karşılığında satın almak istiyor musunuz?</string>
+    <string name="theme_buy_success">%1$s teması satın alındı! 🎨</string>
+    <string name="theme_insufficient_coins_title">Yetersiz Jeton 🪙</string>
+    <string name="theme_insufficient_coins_msg">Bu temayı açmak için %1$d Jeton gerekiyor. (Mevcut: %2$d 🪙)\n\nSeviye tamamlayarak veya 2x Reklam izleyerek jeton kazanabilirsiniz!</string>
+    <string name="theme_status_selected">✓ Seçili</string>
+    <string name="theme_status_use">Kullan</string>
+    <string name="buy_button">Satın Al 🪙</string>
+    <string name="close">Kapat</string>
+    <string name="cancel">İptal</string>
+
+    <!-- Language -->
+    <string name="language_dialog_title">Dil Seçimi 🌐</string>
+    <string name="btn_language_title">🌐 TR / EN</string>
+
+    <!-- Difficulties -->
+    <string name="diff_1">Çok Kolay</string>
+    <string name="diff_2">Kolay</string>
+    <string name="diff_3">Orta</string>
+    <string name="diff_4">Zor</string>
+    <string name="diff_5">Çok Zor</string>
+</resources>

@@ -3,8 +3,10 @@ package com.celilreha.sudoku.Model;
 import java.io.Serializable;
 
 public class Level implements Serializable {
-    private int id, puzzleId, status,blankCount;
+    private int id, puzzleId, status, blankCount;
     private boolean isDone;
+    private boolean isUnlocked = true;
+    private int stars = 0;
 
     public Level(int id, int puzzleId, int status, int blankCount, boolean isDone) {
         this.id = id;
@@ -14,7 +16,33 @@ public class Level implements Serializable {
         this.isDone = isDone;
     }
 
+    public Level(int id, int puzzleId, int status, int blankCount, boolean isDone, boolean isUnlocked, int stars) {
+        this.id = id;
+        this.puzzleId = puzzleId;
+        this.status = status;
+        this.blankCount = blankCount;
+        this.isDone = isDone;
+        this.isUnlocked = isUnlocked;
+        this.stars = stars;
+    }
+
     public Level() {
+    }
+
+    public boolean isUnlocked() {
+        return isUnlocked;
+    }
+
+    public void setUnlocked(boolean unlocked) {
+        isUnlocked = unlocked;
+    }
+
+    public int getStars() {
+        return stars;
+    }
+
+    public void setStars(int stars) {
+        this.stars = stars;
     }
 
     public int getBlankCount() {

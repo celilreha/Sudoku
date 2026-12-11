@@ -1,41 +1,50 @@
 package com.celilreha.sudoku.Model;
 
 public class Undo {
-    private int Tv_id;
-    private String text;
-    private Boolean noteState;
+    private int row;
+    private int col;
+    private String value;
+    private String notes;
 
     public Undo() {
     }
 
-    public Undo(int tv_id, String text, Boolean noteState) {
-        Tv_id = tv_id;
-        this.text = text;
-        this.noteState = noteState;
+    public Undo(int row, int col, String value, String notes) {
+        this.row = row;
+        this.col = col;
+        this.value = value;
+        this.notes = notes;
     }
 
-    public int getTv_id() {
-        return Tv_id;
+    public int getRow() {
+        return row;
     }
 
-    public void setTv_id(int tv_id) {
-        Tv_id = tv_id;
+    public void setRow(int row) {
+        this.row = row;
     }
 
-    public String getText() {
-        return text;
+    public int getCol() {
+        return col;
     }
 
-    public void setText(String text) {
-        this.text = text;
+    public void setCol(int col) {
+        this.col = col;
     }
 
-    public Boolean getNoteState() {
-        return noteState;
+    public String getValue() {
+        return value;
     }
 
-    public void setNoteState(Boolean noteState) {
-        this.noteState = noteState;
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }
-

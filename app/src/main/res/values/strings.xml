@@ -1,3 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sudoku</string>
+    <string name="play">PLAY</string>
+    <string name="continue_game">CONTINUE</string>
+    <string name="continue_subtitle">%1$s • Puzzle %2$d</string>
+    <string name="theme_select">Select Theme</string>
+    <string name="title_sudoku">SUDOKU</string>
+    <string name="exit_dialog_title">Exit Game?</string>
+    <string name="exit_dialog_message">Are you sure you want to exit the game?</string>
+    <string name="yes">YES</string>
+    <string name="no">NO</string>
+    <string name="difficulty_selection">Select Difficulty</string>
+    <string name="levels_title">Levels</string>
+    <string name="puzzle_title">Puzzle %1$d</string>
+    <string name="finished">Finished</string>
+    <string name="unfinished">In Progress</string>
+    <string name="not_started">Not Started</string>
+    <string name="locked_level_hint">Complete previous puzzle</string>
+    <string name="locked_level_toast">Complete Puzzle %1$d to unlock this level!</string>
+    <string name="replay_dialog_title">Puzzle %1$d Completed</string>
+    <string name="replay_dialog_message">You previously completed this puzzle with %1$d/3 stars. Would you like to replay?</string>
+    <string name="replay_confirm">Replay</string>
+    <string name="view_board">View Board</string>
+    <string name="difficulty_count_format">%1$d/%2$d Puzzles</string>
+    <string name="difficulty_stars_format">★ %1$d/%2$d</string>
+    <string name="note_mode_enabled">Note Mode ON</string>
+    <string name="note_mode_disabled">Note Mode OFF</string>
+    <string name="no_undo">No moves to undo</string>
+    <string name="congrats_title">Congratulations!</string>
+    <string name="congrats_message">%1$s\n\nTime: %2$s  •  Mistakes: %3$d/3\n%4$s</string>
+    <string name="next_level_unlocked">Next puzzle unlocked!</string>
+    <string name="game_over_title">Game Over</string>
+    <string name="game_over_message">You reached 3 mistakes. Would you like to try again?</string>
+    <string name="retry">Try Again</string>
+    <string name="homepage">Home</string>
+    <string name="next_puzzle">Next Puzzle</string>
+    <string name="all_puzzles_finished">Done</string>
+    <string name="all_puzzles_finished_note">You completed all puzzles in this difficulty!</string>
+    <string name="btn_clear">Erase</string>
+    <string name="btn_note">Notes</string>
+    <string name="btn_undo">Undo</string>
+    <string name="btn_hint">Hint</string>
+    <string name="no_hint_left">No hints left or all cells filled!</string>
+    <string name="mistakes_format">Mistakes: %1$d/3</string>
+    <string name="timer_default">00:00</string>
+    <string name="rank_format">Rank: %1$s</string>
+    <string name="progress_summary_format">%1$d/%2$d Puzzles  •  ★ %3$d</string>
+    <string name="rank_next_format">%2$d more stars for next rank (%1$s)</string>
+    <string name="rank_max_reached">Highest rank achieved!</string>
+    <string name="back">Back</string>
+    <string name="btn_theme">THEME SELECTOR 🎨</string>
+    <string name="btn_language">LANGUAGE 🌐</string>
+
+    <!-- Themes & Store -->
+    <string name="theme_classic_blue">Classic Blue</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="theme_warm_paper">Warm Paper</string>
+    <string name="theme_emerald">Emerald Green</string>
+    <string name="theme_midnight">Midnight Purple</string>
+    <string name="theme_deep_ocean">Deep Ocean</string>
+    <string name="theme_sunset">Sunset Orange</string>
+    <string name="theme_rose">Dusty Rose</string>
+    <string name="theme_nordic">Nordic Ice</string>
+    <string name="theme_dialog_title">Select Theme (Balance: 🪙 %1$d)</string>
+    <string name="theme_buy_title">Buy Theme</string>
+    <string name="theme_buy_message">Would you like to purchase the %1$s theme for %2$d Coins?</string>
+    <string name="theme_buy_success">%1$s theme unlocked! 🎨</string>
+    <string name="theme_insufficient_coins_title">Insufficient Coins 🪙</string>
+    <string name="theme_insufficient_coins_msg">You need %1$d Coins to unlock this theme. (Current: %2$d 🪙)\n\nEarn coins by completing levels or watching 2x Ads!</string>
+    <string name="theme_status_selected">✓ Selected</string>
+    <string name="theme_status_use">Use</string>
+    <string name="buy_button">Buy 🪙</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Language -->
+    <string name="language_dialog_title">Select Language 🌐</string>
+    <string name="btn_language_title">🌐 TR / EN</string>
+
+    <!-- Difficulties -->
+    <string name="diff_1">Very Easy</string>
+    <string name="diff_2">Easy</string>
+    <string name="diff_3">Normal</string>
+    <string name="diff_4">Hard</string>
+    <string name="diff_5">Very Hard</string>
 </resources>

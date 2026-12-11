@@ -6,8 +6,8 @@ public class Difficulty implements Serializable {
     private int id;
     private int count;
     private String name;
-    private  int status;
-
+    private int status;
+    private int earnedStars;
 
     public Difficulty(int id, int count, String name, int status) {
         this.id = id;
@@ -16,7 +16,27 @@ public class Difficulty implements Serializable {
         this.status = status;
     }
 
+    public Difficulty(int id, int count, String name, int status, int earnedStars) {
+        this.id = id;
+        this.count = count;
+        this.name = name;
+        this.status = status;
+        this.earnedStars = earnedStars;
+    }
+
     public Difficulty() {
+    }
+
+    public int getEarnedStars() {
+        return earnedStars;
+    }
+
+    public void setEarnedStars(int earnedStars) {
+        this.earnedStars = earnedStars;
+    }
+
+    public int getMaxStars() {
+        return count * 3;
     }
 
     public int getStatus() {

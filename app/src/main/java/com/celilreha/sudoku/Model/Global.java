@@ -2,9 +2,17 @@ package com.celilreha.sudoku.Model;
 
 import android.app.Application;
 
+import com.celilreha.sudoku.Helper.AdManager;
+
 public class Global extends Application {
     private int levelId, difficultyId;
     private boolean isNextEnable;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        AdManager.initialize(this);
+    }
 
     public boolean isNextEnable() {
         return isNextEnable;

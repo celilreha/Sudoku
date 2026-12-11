@@ -1,8 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#0b93ab</color>
-    <color name="colorPrimaryDark">#0b93ab</color>
-    <color name="colorAccent">#0b93ab</color>
-    <color name="sameDigit">#6D8AE2</color>
+    <!-- Brand -->
+    <color name="colorPrimary">#1565C0</color>
+    <color name="colorPrimaryDark">#0D47A1</color>
+    <color name="colorAccent">#42A5F5</color>
+
+    <!-- Board -->
+    <color name="board_bg">#1A237E</color>
+    <color name="cell_bg">#FFFFFF</color>
+    <color name="cell_given_text">#1A1A2E</color>
+    <color name="cell_user_text">#1565C0</color>
+    <color name="cell_error_text">#C62828</color>
+    <color name="cell_selected">#BBDEFB</color>
+    <color name="cell_related">#E3F2FD</color>
+    <color name="cell_same_digit">#90CAF9</color>
+    <color name="cell_conflict">#FFCDD2</color>
+
+    <!-- Number buttons -->
+    <color name="num_btn_bg">#FFFFFF</color>
+    <color name="num_btn_text">#1565C0</color>
+    <color name="num_btn_stroke">#BBDEFB</color>
+
+    <!-- Action buttons -->
+    <color name="action_btn_note_active_bg">#1565C0</color>
+    <color name="action_btn_note_active_text">#FFFFFF</color>
+    <color name="action_btn_bg">#F5F5F5</color>
+    <color name="action_btn_text">#424242</color>
+
+    <!-- Timer -->
+    <color name="timer_text">#424242</color>
+
+    <!-- Misc -->
     <color name="white">#FFFFFF</color>
+    <color name="sameDigit">#90CAF9</color>
 </resources>

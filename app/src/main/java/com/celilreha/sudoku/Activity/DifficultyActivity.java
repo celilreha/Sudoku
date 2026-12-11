@@ -1,126 +1,116 @@
 package com.celilreha.sudoku.Activity;
 
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.ListView;
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.content.Intent;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ListView;
-import android.widget.Toast;
-
 import com.celilreha.sudoku.Adapter.Adapter_Difficulty;
 import com.celilreha.sudoku.Helper.DatabaseHelper;
+import com.celilreha.sudoku.Helper.LanguageManager;
+import com.celilreha.sudoku.Helper.ThemeManager;
 import com.celilreha.sudoku.Model.Difficulty;
 import com.celilreha.sudoku.Model.Global;
 import com.celilreha.sudoku.R;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
 public class DifficultyActivity extends AppCompatActivity {
 
-    ListView listView_Difficulty;
-    Adapter_Difficulty adapter_difficulty;
-    ArrayList<Difficulty> difficulties = new ArrayList<>();
-    DatabaseHelper databaseHelper;
-    SQLiteDatabase db;
+    private ListView listViewDifficulty;
+    private Adapter_Difficulty adapterDifficulty;
+    private final ArrayList<Difficulty> difficulties = new ArrayList<>();
+    private DatabaseHelper databaseHelper;
+
+    private View rootLayout;
+    private View topToolbar;
+    private TextView tvHeaderTitle;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LanguageManager.applyLanguage(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_difficulty);
 
-        listView_Difficulty = findViewById(R.id.listView_Difficulty);
-        this.getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        rootLayout = findViewById(R.id.rootLayout);
+        topToolbar = findViewById(R.id.topToolbar);
+        tvHeaderTitle = findViewById(R.id.tvHeaderTitle);
 
-        try {
-            databaseHelper = new DatabaseHelper(getApplicationContext());
-            db = databaseHelper.getReadableDatabase();
-            Cursor c = db.rawQuery("SELECT * FROM Difficulty",null);
-
-            while(c.moveToNext()){
-                String name = c.getString(c.getColumnIndex("name"));
-                int id = c.getInt(c.getColumnIndex("id"));
-                Cursor cursor = db.rawQuery("SELECT count(*) FROM Puzzle WHERE difficulty_id="+id,null);
-                cursor.moveToFirst();
-                int count = cursor.getInt(0);
-                cursor.close();
-                cursor = db.rawQuery("SELECT is_finished FROM Puzzle WHERE difficulty_id="+id,null);
-                int finishedCount=0;
-                while (cursor.moveToNext()){
-                    int is_finished = cursor.getInt(cursor.getColumnIndex("is_finished"));
-                    if (is_finished==1)
-                        finishedCount++;
-                }
-                difficulties.add(new Difficulty(id,count,name,finishedCount));
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (tvHeaderTitle != null) {
+            tvHeaderTitle.setText(R.string.difficulty_selection);
         }
 
-        adapter_difficulty = new Adapter_Difficulty(getApplicationContext(),difficulties);
-        listView_Difficulty.setAdapter(adapter_difficulty);
-        listView_Difficulty.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Intent intent = new Intent(getApplicationContext(),LevelActivity.class);
-                intent.putExtra("difficulty",difficulties.get(position));
-                ((Global)DifficultyActivity.this.getApplication()).setDifficultyId(difficulties.get(position).getId());
-                startActivity(intent);
+        ImageButton btnBack = findViewById(R.id.btnBack);
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
 
-            }
+        databaseHelper = DatabaseHelper.getInstance(this);
+        listViewDifficulty = findViewById(R.id.listView_Difficulty);
+
+        loadDifficulties();
+
+        adapterDifficulty = new Adapter_Difficulty(this, difficulties);
+        listViewDifficulty.setAdapter(adapterDifficulty);
+
+        listViewDifficulty.setOnItemClickListener((parent, view, position, id) -> {
+            Difficulty selected = difficulties.get(position);
+            Intent intent = new Intent(DifficultyActivity.this, LevelActivity.class);
+            intent.putExtra("difficulty", selected);
+            intent.putExtra("difficulty_id", selected.getId());
+            ((Global) getApplication()).setDifficultyId(selected.getId());
+            startActivity(intent);
         });
 
+        applyThemeUI();
     }
+
+    private void loadDifficulties() {
+        difficulties.clear();
+        difficulties.addAll(databaseHelper.getAllDifficulties());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        applyThemeUI();
+        loadDifficulties();
+        if (adapterDifficulty != null) {
+            adapterDifficulty.notifyDataSetChanged();
+        }
+    }
+
+    private void applyThemeUI() {
+        int theme = ThemeManager.getSelectedTheme(this);
+        if (rootLayout != null) {
+            rootLayout.setBackgroundColor(ThemeManager.getBackgroundColor(theme));
+        }
+        if (topToolbar != null) {
+            topToolbar.setBackgroundColor(ThemeManager.getToolbarColor(theme));
+        }
+        if (tvHeaderTitle != null) {
+            tvHeaderTitle.setText(R.string.difficulty_selection);
+        }
+        ThemeManager.applyStatusBar(this, theme, false);
+    }
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId()==android.R.id.home)
+        if (item.getItemId() == android.R.id.home) {
             finish();
-        Intent intent = new Intent(getApplicationContext(),MainActivity.class);
-        startActivity(intent);
-        return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    public void onBackPressed() {
-        Intent intent = new Intent(getApplicationContext(),MainActivity.class);
-        startActivity(intent);
-        super.onBackPressed();
-    }
-
-    @Override
-    protected void onRestart() {
-        int difficultyId = ((Global) this.getApplication()).getDifficultyId();
-        int temp = difficultyId - 1;
-        try {
-            databaseHelper = new DatabaseHelper(getApplicationContext());
-            db = databaseHelper.getReadableDatabase();
-            Cursor c = db.rawQuery("SELECT * FROM Difficulty where id="+difficultyId,null);
-            while(c.moveToNext()){
-                int id = c.getInt(c.getColumnIndex("id"));
-                Cursor cursor = db.rawQuery("SELECT count(*) FROM Puzzle WHERE difficulty_id="+id,null);
-                cursor.moveToFirst();
-                cursor.close();
-                cursor = db.rawQuery("SELECT is_finished FROM Puzzle WHERE difficulty_id="+id,null);
-                int finishedCount=0;
-                while (cursor.moveToNext()){
-                    int is_finished = cursor.getInt(cursor.getColumnIndex("is_finished"));
-                    if (is_finished==1)
-                        finishedCount++;
-                }
-                difficulties.get(temp).setStatus(finishedCount);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
+            return true;
         }
-        adapter_difficulty = new Adapter_Difficulty(getApplicationContext(),difficulties);
-        listView_Difficulty.setAdapter(adapter_difficulty);
-        super.onRestart();
+        return super.onOptionsItemSelected(item);
     }
 }
